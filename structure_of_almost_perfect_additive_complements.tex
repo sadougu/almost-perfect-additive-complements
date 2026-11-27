@@ -1,0 +1,369 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[pdfauthor={cuiscal@gmail.com},pdftitle={Complete Structure of Almost Perfect Additive Complements and Resolution of the van Doorn-Liu-Tang Conjecture},pdfcreator={},pdfproducer={}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\title[Structure of Almost Perfect Additive Complements]{Complete Structure of Almost Perfect Additive Complements\\ and Resolution of the van Doorn--Liu--Tang Conjecture}
+\email{cuiscal@gmail.com}
+\date{November 27, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Two infinite sets $A, B \subseteq \Z_{\ge 0}$ are called \emph{additive complements} if $A + B$ contains all sufficiently large integers, and \emph{almost perfect additive complements} if in addition $A(x)B(x) - x \not\to \infty$ as $x \to \infty$, where $A(x) := |A \cap [0, x]|$ and $B(x) := |B \cap [0, x]|$. Recently, van Doorn, Liu, and Tang (arXiv:2610.35027, October 2026) and independently Zhang (arXiv:2610.29963, October 2026) resolved Chen's conjecture by proving that $\limsup_{x\to\infty} \frac{A(x)B(x)}{x} \in [\frac{3}{2}, 2]$, and van Doorn--Liu--Tang conjectured that the open interval $(\frac{3}{2}, \frac{8}{5})$ is also excluded from this spectrum, mirroring the B\'ar\'any--Fang--S\'andor gap theorem for \emph{perfect} additive complements.
+
+We prove a complete, elementary, and exact structural classification of all infinite almost perfect additive complements: $A, B \subseteq \Z_{\ge 0}$ are infinite almost perfect additive complements \emph{if and only if} there exist shifts $a_0, b_0 \in \Z_{\ge 0}$, a positive integer $M$, finite sets $A_0, B_0 \subseteq \{0, 1, \dots, M - 1\}$ with $0 \in A_0 \cap B_0$ forming a direct-sum factorization $A_0 \oplus B_0 \equiv \Z/M\Z \pmod M$, and infinite \emph{perfect} additive complements $A', B' \subseteq \Z_{\ge 0}$ ($A' \oplus B' = \Z_{\ge 0}$) such that
+\[
+A = a_0 + A_0 + M A', \qquad B = b_0 + B_0 + M B'.
+\]
+As immediate consequences: (1) $r_{A,B}(n) \in \{0, 1\}$ for \emph{every} integer $n \ge 0$; (2) $\frac{A(x)B(x)}{x} = \frac{A'(x/M)B'(x/M)}{x/M} + o(1)$, so the Lagrange-like spectrum of almost perfect additive complements equals the B\'ar\'any--Fang--S\'andor spectrum $\mathcal{L}$ identically; and (3) via a self-contained elementary proof of de Bruijn's theorem and a short recurrence, $\limsup_{x\to\infty} \frac{A(x)B(x)}{x} \in \{\frac{3}{2}\} \cup [\frac{8}{5}, 2]$, settling the van Doorn--Liu--Tang conjecture and giving a new elementary proof of Chen's conjecture without weak limits or convolution factorization.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+For $A, B \subseteq \Z_{\ge 0}$, define $A(x) := |A \cap [0, x]|$, $B(x) := |B \cap [0, x]|$ ($x \in \R$), and $r_{A,B}(n) := |\{(a, b) \in A \times B : a + b = n\}|$ ($n \in \Z_{\ge 0}$). We write $A \oplus B = S$ if every $n \in S$ has a unique representation $n = a + b$ with $a \in A, b \in B$ and $A + B \subseteq S$. For finite sets $A_0, B_0 \subseteq \{0, 1, \dots, M - 1\}$, we write $A_0 \oplus B_0 \equiv \Z/M\Z \pmod M$ if every residue class modulo $M$ has a unique representation $a + b \bmod M$ with $a \in A_0, b \in B_0$ (in particular $|A_0||B_0| = M$).
+
+Two infinite sets $A, B \subseteq \Z_{\ge 0}$ are \emph{additive complements} if $r_{A,B}(n) \ge 1$ for all sufficiently large $n$; \emph{perfect additive complements} if $A \oplus B = \Z_{\ge 0}$; and \emph{almost perfect additive complements} if they are additive complements satisfying $A(x)B(x) - x \not\to \infty$ as $x \to \infty$.
+
+Using de Bruijn's mixed-radix classification of perfect additive complements \cite{deBruijn1956}, B\'ar\'any, Fang, and S\'andor \cite{BFS2024} studied the Lagrange-like spectrum
+\[
+\mathcal{L} := \left\{\limsup_{x \to \infty} \frac{A(x)B(x)}{x} : A, B \subseteq \Z_{\ge 0}\text{ infinite},\; A \oplus B = \Z_{\ge 0}\right\},
+\]
+proving in particular that $\mathcal{L} \subseteq \{\frac{3}{2}\} \cup [\frac{8}{5}, 2]$. For almost perfect additive complements, building on work of Chen and Fang \cite{CF2011,FC2014}, van Doorn, Liu, and Tang \cite{vDLT2026} (via weak limits and Gabardo--Lai convolution factorization) and independently Zhang \cite{Zhang2026} proved Chen's conjecture that $\limsup_{x\to\infty}\frac{A(x)B(x)}{x} \in [\frac{3}{2}, 2]$, and van Doorn--Liu--Tang conjectured that $(\frac{3}{2}, \frac{8}{5})$ is also excluded.
+
+Our main result completely classifies all infinite almost perfect additive complements.
+
+\begin{theorem}[Complete Structure Theorem]\label{thm:main}
+Let $A, B \subseteq \Z_{\ge 0}$ be infinite sets. Then $A, B$ are almost perfect additive complements if and only if there exist shifts $a_0, b_0 \in \Z_{\ge 0}$, a positive integer $M \ge 1$, finite sets $A_0, B_0 \subseteq \{0, 1, \dots, M - 1\}$ with $0 \in A_0 \cap B_0$ and $A_0 \oplus B_0 \equiv \Z/M\Z \pmod M$, and infinite perfect additive complements $A', B' \subseteq \Z_{\ge 0}$ ($A' \oplus B' = \Z_{\ge 0}$) such that
+\[
+A = a_0 + A_0 + M A', \qquad B = b_0 + B_0 + M B'.
+\]
+\end{theorem}
+
+\begin{corollary}[Global Uniqueness]\label{cor:unique}
+If $A, B \subseteq \Z_{\ge 0}$ are infinite almost perfect additive complements decomposed as in Theorem~\ref{thm:main}, then $r_{A,B}(n) \in \{0, 1\}$ for every integer $n \ge 0$, and $r_{A,B}(n) = 1$ for all $n \ge a_0 + b_0 + M$.
+\end{corollary}
+
+\begin{corollary}[Identity of Spectra]\label{cor:spectrum}
+If $A, B \subseteq \Z_{\ge 0}$ are infinite almost perfect additive complements decomposed as in Theorem~\ref{thm:main}, then
+\[
+\frac{A(x)B(x)}{x} = \frac{A'(x/M)B'(x/M)}{x/M} + o(1) \qquad (x \to \infty).
+\]
+Consequently, the spectrum of values $\limsup_{x\to\infty} \frac{A(x)B(x)}{x}$ over infinite almost perfect additive complements coincides identically with the B\'ar\'any--Fang--S\'andor spectrum $\mathcal{L}$.
+\end{corollary}
+
+\begin{corollary}[Resolution of the van Doorn--Liu--Tang Conjecture]\label{cor:gap}
+For every pair of infinite almost perfect additive complements $A, B \subseteq \Z_{\ge 0}$,
+\[
+\limsup_{x \to \infty} \frac{A(x)B(x)}{x} \in \left\{\frac{3}{2}\right\} \cup \left[\frac{8}{5}, 2\right].
+\]
+In particular, the open interval $(\frac{3}{2}, \frac{8}{5})$ is excluded.
+\end{corollary}
+
+\section{Reduction to $0 \in A \cap B$ and Eventual Uniqueness}
+
+Let $A, B \subseteq \Z_{\ge 0}$ be infinite almost perfect additive complements, so $r_{A,B}(n) \ge 1$ for all $n \ge n_0$ and $A(x_j)B(x_j) \le x_j + C_0$ along some real sequence $x_j \to \infty$. Set $a_0 := \min A$, $b_0 := \min B$, $\widetilde{A} := A - a_0$, $\widetilde{B} := B - b_0$. Then $0 \in \widetilde{A} \cap \widetilde{B}$, $r_{\widetilde{A},\widetilde{B}}(0) = 1$, and $r_{\widetilde{A},\widetilde{B}}(n) \ge 1$ for $n \ge \max(0, n_0 - a_0 - b_0)$. For $x_j \ge \max(a_0, b_0)$, setting $\widetilde{X}_j := \lfloor x_j \rfloor - \max(a_0, b_0) \in \Z_{\ge 0}$ gives
+\[
+\widetilde{A}(\widetilde{X}_j)\widetilde{B}(\widetilde{X}_j) = A(\widetilde{X}_j + a_0)B(\widetilde{X}_j + b_0) \le A(x_j)B(x_j) < \widetilde{X}_j + C,
+\]
+with $C := \lceil C_0 \rceil + \max(a_0, b_0) + 1 \in \Z$.
+
+Replacing $(A, B)$ by $(\widetilde{A}, \widetilde{B})$ throughout Sections 2--5, we assume $0 \in A \cap B$, $r(0) = 1$, $r(n) := r_{A,B}(n) \ge 1$ for $n \ge n_0$, and $A(X_j)B(X_j) \le X_j + C$ for an unbounded sequence of integers $X_j \in \Z_{\ge 0}$. For any integer $X \ge n_0$, partitioning $(A \cap [0, X]) \times (B \cap [0, X])$ by $a + b \le X$ versus $a + b > X$ gives
+\begin{equation}\label{eq:count}
+A(X)B(X) = \sum_{n=0}^{X} r(n) + E(X),
+\end{equation}
+where $E(X) := |\{(a, b) \in (A \cap [0, X]) \times (B \cap [0, X]) : a + b > X\}| \ge 0$. Evaluating \eqref{eq:count} at $X_j \ge n_0$ yields $\sum_{n=n_0}^{X_j} (r(n) - 1) \le C + n_0 - 1$. Since each summand lies in $\Z_{\ge 0}$, there exists an integer $N_1 \ge \max(n_0, 1)$ such that
+\begin{equation}\label{eq:unique}
+r(n) = 1 \qquad \text{for all integers } n \ge N_1.
+\end{equation}
+
+Define $p_1(n) := r(n) - 1$ for $0 \le n < N_1$ (note $p_1(0) = 0$) and $p_1(n) := 0$ for $n \ge N_1$; let
+\begin{align*}
+P_1(z) &:= \sum_{n=0}^{N_1 - 1} p_1(n) z^n \in \Z[z], & D &:= P_1(1), \\
+P_{\max} &:= \sum_{n=1}^{N_1 - 1} |p_1(n)|, & Q_0(z) &:= 1 + (1 - z)P_1(z).
+\end{align*}
+Then $Q_0(0) = Q_0(1) = 1$ and $\deg Q_0 \le N_1$ (with the convention $\deg(0) = -\infty$). For every integer $X \ge N_1$, \eqref{eq:count} reads $A(X)B(X) = X + 1 + D + E(X)$. Setting $M_{\mathrm{cr}} := C - 1 - D \in \Z_{\ge 0}$, we have $E(X_j) \le M_{\mathrm{cr}}$ for all $X_j \ge N_1$.
+
+\section{Local Density, Span Excess, Holes, and Empty Windows}
+
+Write $A_X := A \cap [0, X]$, $B_X := B \cap [0, X]$, $a_{\max}(X) := \max A_X$, and $b_{\max}(X) := \max B_X$.
+
+\begin{lemma}[Uniform Local Density]\label{lem:density}
+For every integer $K \ge 1$ and every $u \in \Z$,
+\[
+|B \cap [u, u + K]| \le N_1 + \frac{2K + 1}{A(K)}, \qquad |A \cap [u, u + K]| \le N_1 + \frac{2K + 1}{B(K)}.
+\]
+Thus $\Phi(K) := N_1 + \frac{2K + 1}{\min(A(K), B(K))}$ satisfies $\Phi(K)/K \to 0$, and $A(K)/K, B(K)/K \to 0$, as $K \to \infty$.
+\end{lemma}
+
+\begin{proof}
+Set $B' := B \cap [u, u + K] \cap [N_1, \infty)$ and $A_K := A \cap [0, K]$. Then $|B \cap [u, u + K]| \le N_1 + |B'|$. On $A_K \times B'$, every sum satisfies $a + b \ge N_1$, so $(a, b) \mapsto a + b$ is injective by \eqref{eq:unique} with image in $[u, u + 2K]$. Hence $A(K)|B'| \le 2K + 1$. Symmetry yields the bound for $A$, and infinitude of $A, B$ gives $\Phi(K)/K \to 0$.
+\end{proof}
+
+\begin{lemma}[Bounded Span Excess]\label{lem:span}
+There exists $K_0 = K_0(A, B, M_{\mathrm{cr}}, N_1) \in \Z_{\ge 0}$ such that for every integer $X \ge N_1$ with $E(X) \le M_{\mathrm{cr}}$ and $\min(A(X), B(X)) \ge M_{\mathrm{cr}} + 1$,
+\[
+X \le a_{\max}(X) + b_{\max}(X) \le X + K_0.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $X \ge N_1$ lies in $A_X + B_X$, $a_{\max} + b_{\max} \ge X$. Write $K := a_{\max} + b_{\max} - X$. If $K = 0$, we are done; assume $K \ge 1$, which forces $M_{\mathrm{cr}} \ge 1$. Let $a'$ (resp.\ $b'$) be the $(M_{\mathrm{cr}} + 1)$-th largest element of $A_X$ (resp.\ $B_X$), and set $A_{\mathrm{hi}} := A \cap (a', X]$, $B_{\mathrm{hi}} := B \cap (b', X]$ ($|A_{\mathrm{hi}}| = |B_{\mathrm{hi}}| = M_{\mathrm{cr}}$). Since $E(X) \le M_{\mathrm{cr}}$, we must have $a' + b_{\max} \le X$ and $a_{\max} + b' \le X$; adding gives $a' + b' \le X - K$.
+
+Let $I := [X - K + 1, X] \cap [N_1, \infty)$. Since $a_{\max}, b_{\max} \le X$, we have $K \le X$, so $|I| \ge K - N_1$ regardless of whether $X - K + 1 \ge N_1$ or $X - K + 1 < N_1$. Every $n \in I$ has a representation $n = a + b \in A_X + B_X$ with $a + b > X - K \ge a' + b'$, forcing $a \in A_{\mathrm{hi}}$ or $b \in B_{\mathrm{hi}}$. By Lemma~\ref{lem:density}, each element of $A_{\mathrm{hi}} \cup B_{\mathrm{hi}}$ accounts for at most $\Phi(K)$ integers in $I$, giving $K - N_1 \le 2 M_{\mathrm{cr}} \Phi(K)$. Dividing by $K$ and applying Lemma~\ref{lem:density} bounds $K \le K_0$.
+\end{proof}
+
+\begin{lemma}[Difference-Set Hole Lemma]\label{lem:hole}
+For any integer $X \ge N_1$, let $H(X) := ([-b_{\max}(X), a_{\max}(X)] \cap \Z) \setminus (A_X - B_X)$. Then:
+\begin{enumerate}
+\item $|H(X)| \le (a_{\max}(X) + b_{\max}(X) - X) + N_1^2 - D$.
+\item If $a \in A, b \in B$ with $\max(a, b) > X$ and $a - b \in [-b_{\max}(X), a_{\max}(X)]$, then $a - b \in H(X)$.
+\item For any $b^* \in B$ with $b^* > X$ and $a^* \in A$ with $a^* > X$,
+\[
+|A \cap [b^* - b_{\max}(X), b^* + a_{\max}(X)]| \le |H(X)|, \qquad |B \cap [a^* - a_{\max}(X), a^* + b_{\max}(X)]| \le |H(X)|.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Set $\mathcal{P}_{\mathrm{small}} := (A_X \cap [0, N_1 - 1]) \times (B_X \cap [0, N_1 - 1])$, so $|\mathcal{P}_{\mathrm{small}}| \le N_1^2$. If $(a_1, b_1) \neq (a_2, b_2)$ in $A_X \times B_X$ satisfy $a_1 - b_1 = a_2 - b_2$, then $s := a_1 + b_2 = a_2 + b_1$ has two distinct representations $(a_1, b_2) \neq (a_2, b_1)$, forcing $s < N_1$ and hence both pairs into $\mathcal{P}_{\mathrm{small}}$. Thus $|A_X - B_X| \ge A(X)B(X) - N_1^2 \ge X + 1 + D - N_1^2$, giving $|H(X)| = (a_{\max} + b_{\max} + 1) - |A_X - B_X| \le (a_{\max} + b_{\max} - X) + N_1^2 - D$.
+
+(2) If $a - b = a' - b'$ with $(a', b') \in A_X \times B_X$, then $a + b' = a' + b > X \ge N_1$ with $(a, b') \neq (a', b)$, contradicting \eqref{eq:unique}.
+
+(3) Immediate from (2) since $a \mapsto a - b^*$ and $b \mapsto a^* - b$ are injective.
+\end{proof}
+
+\begin{lemma}[General Empty Window Lemma]\label{lem:window}
+Fix $K_{\mathrm{ex}}, E_{\max}, H_{\max} \in \Z_{\ge 0}$. There exists $L_{\min} = L_{\min}(A, B, K_{\mathrm{ex}}, E_{\max}, H_{\max}) \ge 1$ (symmetric in $A$ and $B$) such that whenever $X \ge N_1$ satisfies $E(X) \le E_{\max}$, $|H(X)| \le H_{\max}$, $a_{\max}(X) + b_{\max}(X) \le X + K_{\mathrm{ex}}$, and $\min(a_{\max}(X), b_{\max}(X)) \ge L_{\min}$, letting $y := \min((A \cup B) \cap (X, \infty))$:
+\begin{enumerate}
+\item $X + 1 \le y \le X + E_{\max} + 1$, and $y$ belongs to exactly one of $A$ or $B$.
+\item If $y \in A \setminus B$, then $B \cap (X, y + b_{\max}(X)] = \emptyset$; symmetrically, if $y \in B \setminus A$, then $A \cap (X, y + a_{\max}(X)] = \emptyset$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:density}, choose $L_{\min} \ge \max(K_{\mathrm{ex}} + 2 E_{\max}, E_{\max}, 1)$ such that for all $K \ge L_{\min}$,
+\begin{equation}\label{eq:Lmin}
+\frac{E_{\max}}{K} + H_{\max}\left(\frac{A(K) + B(K)}{K} + 2\frac{A(2K) + B(2K)}{2K}\right) \le 1.
+\end{equation}
+(1) Every $n \in [X + 1, y - 1]$ has its representation in $A_X \times B_X$, hence counted in $E(X)$; thus $y - 1 - X \le E_{\max}$. Since $y > N_1 \ge 1$ and $0 \in A \cap B$, $y \notin A \cap B$ by \eqref{eq:unique}.
+
+(2) Assume $y \in A \setminus B$ and suppose $b^* \in B \cap (X, y + b_{\max}]$; then $y < b^* \le y + b_{\max}$. Set $L := \min(a_{\max}, b_{\max}) \ge L_{\min}$. Since $X \ge L \ge K_{\mathrm{ex}} + 2 E_{\max}$, we have $2L \le X + K_{\mathrm{ex}} \le 2X - 2 E_{\max}$, so $y + L \le 2X + 1 < 2(X + 1)$. Count the $L + 1$ integers $n = a + b \in [y, y + L]$ (none can have both $a > X$ and $b > X$):
+\begin{itemize}
+\item $a, b \le X$: counted in $E(X)$, at most $E_{\max}$ integers.
+\item $a > X, b \le X$: $a \in A \cap [y, y + L] \subseteq [b^* - b_{\max}, b^* + a_{\max}]$ (size $\le H_{\max}$ by Lemma~\ref{lem:hole}(3)) and $b \le L$, giving at most $H_{\max} B(L)$ integers.
+\item $a \le X, b > X$: since $a_{\max} \ge L \ge E_{\max}$, $y - a_{\max} \le X + 1$, so $b \in B \cap (X, y + L] = B \cap [X + 1, y + L] \subseteq [y - a_{\max}, y + b_{\max}]$ (size $\le H_{\max}$ by Lemma~\ref{lem:hole}(3)), while $a \le L + E_{\max} \le 2L$, giving at most $H_{\max} A(2L)$ integers.
+\end{itemize}
+Summing gives $L + 1 \le E_{\max} + H_{\max}(B(L) + A(2L))$, contradicting \eqref{eq:Lmin}.
+\end{proof}
+
+\begin{lemma}[Jumping Once to a Margin Scale]\label{lem:jump}
+Set $C_2 := K_0 + N_1^2 - D$ (note $D = \sum_{n=0}^{N_1 - 1} r(n) - N_1 \le N_1^2 - N_1$, so $C_2 \ge N_1 \ge 1$). There exists $K_3 = K_3(A, B, M_{\mathrm{cr}}, N_1) \in \Z_{\ge 0}$ (independent of $X$) such that whenever $X \ge N_1$ satisfies $E(X) \le M_{\mathrm{cr}}$, $\min(A(X), B(X)) \ge M_{\mathrm{cr}} + 1$, and $\min(a_{\max}(X), b_{\max}(X)) > \max(K_3, L_{\min}(A, B, K_0, M_{\mathrm{cr}}, C_2))$, assuming without loss of generality $y := \min((A \cup B) \cap (X, \infty)) \in A \setminus B$, and setting $z_B := \min(B \cap (X, \infty))$ and $X' := z_B - 1$:
+\begin{enumerate}
+\item $z_B > y + b_{\max}(X) \ge X + 1 + b_{\max}(X)$, $z_B \in B \setminus A$, and $B_{X'} = B_X$.
+\item $a_{\max}(X') + b_{\max}(X') \le z_B + K_3$.
+\item $a_{\max}(X') - b_{\max}(X') \ge a_{\max}(X) - K_0 + 1$.
+\item Defining $S_0(z) := \sum_{\substack{a \in A_{X'},\, b \in B_{X'}\\ a + b \ge z_B}} z^{a + b - z_B}$ and $R_0(z) := 1 - (1 - z) S_0(z)$, we have $S_0 \in \{0, 1\}[z]$, $S_0(0) = 0$, $\deg S_0 \le K_3$, $E(X') \le K_3$, and
+\begin{equation}\label{eq:base_id}
+A_{X'}(z) B_{X'}(z) = \frac{Q_0(z) - z^{z_B} R_0(z)}{1 - z}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Lemmas~\ref{lem:span} and \ref{lem:hole}(1), $|H(X)| \le C_2$. Since $C_2$ depends only on $(A, B, M_{\mathrm{cr}}, N_1)$, Lemma~\ref{lem:density} yields $K_3 = K_3(A, B, M_{\mathrm{cr}}, N_1) \in \Z_{\ge 0}$ such that $2 C_2 \Phi(L)/L \le 1$ for all $L > K_3$.
+
+(1) Immediate from Lemma~\ref{lem:window} and \eqref{eq:unique}.
+
+(2) Let $a^* := a_{\max}(X')$. If $a^* < z_B - b_{\max}$, then $a^* + b_{\max} < z_B \le z_B + K_3$. Otherwise set $\delta := z_B - a^* \in [1, b_{\max}]$ and $L_1 := \min(a_{\max}, b_{\max} - \delta)$. If $L_1 \ge 1$, note $a^* \ge z_B - b_{\max} > y > X$. By Lemma~\ref{lem:hole}(3) at scale $X$ (applied to $a^* > X$ and $z_B > X$),
+\[
+|B \cap [z_B, z_B + L_1]| \le C_2, \qquad |A \cap [z_B - b_{\max}, z_B + L_1]| \le C_2.
+\]
+For each of the $L_1 + 1$ integers $n = a + b \in [z_B, z_B + L_1]$, since $B \cap (X, z_B - 1] = \emptyset$, either $b \le b_{\max}$ (so $a \in A \cap [z_B - b_{\max}, z_B + L_1]$ and $b \in B \cap [z_B - a, z_B + L_1 - a]$, at most $C_2 \Phi(L_1)$ pairs by Lemma~\ref{lem:density}) or $b \ge z_B$ (so $b \in B \cap [z_B, z_B + L_1]$ and $a \in A \cap [0, L_1]$, at most $C_2 \Phi(L_1)$ pairs). Thus $L_1 + 1 \le 2 C_2 \Phi(L_1)$, forcing $L_1 \le K_3$. Since $a_{\max} > K_3$, we obtain $b_{\max} - \delta \le K_3$, i.e., $a^* + b_{\max} \le z_B + K_3$.
+
+(3) Since $z_B - 1 \in A_{X'} + B_X$ and $z_B - 1 \ge y + b_{\max}$, we get $a_{\max}(X') \ge y \ge X + 1$, whence $a_{\max}(X') - b_{\max}(X') \ge (X + 1) - b_{\max} \ge a_{\max} - K_0 + 1$.
+
+(4) Since $z_B - 1 > N_1$, $A_{X'}(z) B_{X'}(z) = \sum_{n=0}^{z_B - 1} r(n) z^n + z^{z_B} S_0(z) = \frac{1 - z^{z_B}}{1 - z} + P_1(z) + z^{z_B} S_0(z) = \frac{Q_0(z) - z^{z_B} R_0(z)}{1 - z}$. By \eqref{eq:unique}, $S_0 \in \{0, 1\}[z]$; since $(0, z_B)$ is the unique representation of $z_B$, $S_0(0) = 0$; by (2), $\deg S_0 \le K_3$ and $E(X') = S_0(1) \le K_3$.
+\end{proof}
+
+\section{Finite-Horizon Polynomial Propagation}
+
+Let $\mathcal{R}$ be the finite set of $2^{K_3}$ polynomials $R(z) = 1 - (1 - z) S(z)$ with $S(z) = \sum_{j=1}^{K_3} s_j z^j$, $s_j \in \{0, 1\}$. For each $R \in \mathcal{R}$ such that $Q_0 \mid R$ in $\mathbb{Q}[z]$ and $R \neq Q_0$, set $V := R / Q_0$. Since $Q_0 \in \Z[z]$ has $Q_0(0) = 1$, formal power series division gives $V \in \mathbb{Q}[z] \cap \Z[[z]] = \Z[z]$ with $V(0) = V(1) = 1$ and $d_V := \deg V \ge 1$. By Parseval's identity,
+\[
+\frac{1}{2\pi} \int_0^{2\pi} |V(e^{i\theta})|^2 \, d\theta = \sum_{j=0}^{d_V} v_j^2 \ge v_0^2 + v_{d_V}^2 \ge 2.
+\]
+By continuity and finiteness of the zero set of $Q_0$, fix $z_V$ on $|z| = 1$ with $Q_0(z_V) \neq 0$ and $|V(z_V)| \ge \sqrt{3/2}$, and choose an integer $N_V \ge 1$ such that
+\begin{equation}\label{eq:parseval}
+|Q_0(z_V)| \cdot (3/2)^{n/2} > \deg Q_0 + n \deg V + 1 \qquad \text{for all } n \ge N_V.
+\end{equation}
+Define the fixed horizon constants (independent of $X$):
+\[
+k_0 := \max\bigl(\{N_1\} \cup \{N_V : R \in \mathcal{R},\; Q_0 \mid R,\; R \neq Q_0\}\bigr), \qquad D_t := 2^t(K_3 + 1),
+\]
+\[
+H_{k_0} := D_{k_0} + N_1^2 + |D|, \qquad \Gamma_{k_0} := D_{k_0} + 1 + (2 P_{\max} + 1) N_1.
+\]
+
+\begin{lemma}[$k_0$-Step Polynomial Propagation]\label{lem:prop}
+Choose a good scale $X = X_j \ge N_1$ ($E(X) \le M_{\mathrm{cr}}$) with $\min(A(X), B(X)) \ge M_{\mathrm{cr}} + 1$ and
+\begin{equation}\label{eq:Xlarge}
+\begin{split}
+\min(a_{\max}(X), b_{\max}(X)) > \max\Bigl(&K_3,\; N_1,\; L_{\min}(A,B,K_0,M_{\mathrm{cr}},C_2),\\
+&L_{\min}(A,B,D_{k_0},D_{k_0},H_{k_0}),\; \Gamma_{k_0} + K_0,\; \tfrac{\Gamma_{k_0} + 2 D_{k_0}}{2}\Bigr).
+\end{split}
+\end{equation}
+Apply Lemma~\ref{lem:jump} at $X$ (if $y \in A \setminus B$, obtaining $M_0 := z_B \in B \setminus A$ and swapping the labels $A \leftrightarrow B$ once; or symmetrically if $y \in B \setminus A$, obtaining $M_0 := \min(A \cap (X, \infty)) \in A \setminus B$ with no swap) to obtain $M_0 \in A \setminus B$ and $R_0 \in \mathcal{R}$ such that, writing $A_0 := A \cap [0, M_0 - 1]$ and $B_0 := B \cap [0, M_0 - 1]$, $\max A_0 \ge \min(a_{\max}(X), b_{\max}(X))$ and $\max B_0 - \max A_0 \ge \min(a_{\max}(X), b_{\max}(X)) - K_0 + 1$.
+
+Then for every $t \in \{0, 1, \dots, k_0\}$, there exist a labeling $(U, V) \in \{(A, B), (B, A)\}$, positive integers $M_{\mathrm{base}}, M_t$ with $M_t = r_t M_{\mathrm{base}}$ ($r_t \ge 1$, and $r_t \ge 2$ for $t \ge 1$), integers $1 \le n_{\mathrm{base}} \le n_t$ with $t + 1 \le n_t \le 2^t$, and polynomials $R_{\mathrm{base}}, R_t \in \Z[z]$ such that, writing $U_{\mathrm{base}} := U \cap [0, M_{\mathrm{base}} - 1]$, $V_{\mathrm{base}} := V \cap [0, M_{\mathrm{base}} - 1]$, $U_t := U \cap [0, M_t - 1]$, $V_t := V \cap [0, M_t - 1]$:
+\begin{enumerate}
+\item $V_t = V_{\mathrm{base}}$;
+\item $U_{\mathrm{base}}(z) V_{\mathrm{base}}(z) = \frac{Q_0(z) - z^{M_{\mathrm{base}}} R_{\mathrm{base}}(z)}{1 - z}$ and $U_t(z) V_t(z) = \frac{Q_0(z) - z^{M_t} R_t(z)}{1 - z}$;
+\item $R_{\mathrm{base}}(z) = R_0(z)^{n_{\mathrm{base}}} / Q_0(z)^{n_{\mathrm{base}} - 1} \in \Z[z]$ and $R_t(z) = R_0(z)^{n_t} / Q_0(z)^{n_t - 1} \in \Z[z]$;
+\item $R_t(z) = 1 - (1 - z) S_t(z)$ with $S_t \in \{0, 1\}[z]$, $S_t(0) = 0$, $\deg S_t < D_t$ (and similarly for $R_{\mathrm{base}}, S_{\mathrm{base}}$ with $\deg S_{\mathrm{base}} < D_t$);
+\item $\min(\max U_t, \max V_t) \ge \max A_0$, $\max U_{\mathrm{base}} \ge \max A_0$, and $\max V_{\mathrm{base}} - \max U_{\mathrm{base}} \ge \Gamma_{k_0}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We induct on $t \in \{0, \dots, k_0\}$. For $t = 0$, take $(U, V) = (A, B)$, $M_{\mathrm{base}} = M_0$, $r_0 = n_{\mathrm{base}} = n_0 = 1$, $R_{\mathrm{base}} = R_0$; all five properties follow directly from Lemma~\ref{lem:jump} and \eqref{eq:Xlarge}.
+
+Assume (1)--(5) hold at step $t \in \{0, \dots, k_0 - 1\}$. Set $X_t := M_t - 1$. By (5) and \eqref{eq:Xlarge}, $X_t \ge \max U_t \ge \max A_0 > N_1$ and $M_{\mathrm{base}} - 1 \ge \max U_{\mathrm{base}} \ge \max A_0 > N_1$. Since $M_t, M_{\mathrm{base}} > N_1 \ge \deg Q_0$ and $R_t(0) = R_{\mathrm{base}}(0) = 1$, comparing degrees in (2) gives unconditionally
+\begin{equation}\label{eq:deg}
+\begin{split}
+\max U_t + \max V_t &= M_t + \deg R_t - 1 \ge M_t - 1,\\
+\max U_{\mathrm{base}} + \max V_{\mathrm{base}} &= M_{\mathrm{base}} + \deg R_{\mathrm{base}} - 1 \le M_{\mathrm{base}} + D_t - 1.
+\end{split}
+\end{equation}
+Since $S_t(0) = 0$ and $r(M_t) = 1$, $M_t$ belongs to exactly one of $U$ or $V$.
+
+\emph{Switch handling.} If $M_t \in V$, then $t \ge 1$ (since $M_0 \in A = U$), so $r_t \ge 2$ and $M_t \ge 2 M_{\mathrm{base}}$. Since $V_t = V_{\mathrm{base}}$, \eqref{eq:deg} yields
+\begin{align*}
+\max U_t - \max V_t &= (\max U_t + \max V_t) - 2 \max V_{\mathrm{base}} \\
+&\ge 2(M_{\mathrm{base}} - \max V_{\mathrm{base}}) - 1 \ge 2 \max U_{\mathrm{base}} - 2 D_t + 1 > \Gamma_{k_0}
+\end{align*}
+by (5) and \eqref{eq:Xlarge}. Swapping $U \leftrightarrow V$ and updating $(U_{\mathrm{base}}, V_{\mathrm{base}}, M_{\mathrm{base}}, R_{\mathrm{base}}, n_{\mathrm{base}}) \leftarrow (V_t, U_t, M_t, R_t, n_t)$ preserves (1)--(5) (and \eqref{eq:deg}) and ensures $M_t \in U \setminus V$.
+
+\emph{Empty window and polynomial congruence.} At $X_t = M_t - 1$, $E(X_t) = S_t(1) \le D_t \le D_{k_0}$, $\max U_t + \max V_t \le X_t + D_{k_0}$ by \eqref{eq:deg}, and $|H(X_t)| \le D_{k_0} + N_1^2 - D \le H_{k_0}$ by Lemma~\ref{lem:hole}(1). By (5) and \eqref{eq:Xlarge}, Lemma~\ref{lem:window} gives $V \cap [M_t, M_t + \max V_{\mathrm{base}}] = \emptyset$.
+
+Set $w_{\max} := \max V_{\mathrm{base}} \le M_{\mathrm{base}} - 1$ and $U_{\mathrm{new}} := (U - M_t) \cap [0, w_{\max}]$. For every $u \in [0, w_{\max}]$, any representation $M_t + u = \tilde{u} + \tilde{v}$ has $\tilde{v} \in V_{\mathrm{base}}$; splitting by $\tilde{u} < M_t$ vs.\ $\tilde{u} \ge M_t$ gives $(1_{U_{\mathrm{new}}} * 1_{V_{\mathrm{base}}})(u) + s_t(u) = 1$, while $(1_{U_{\mathrm{base}}} * 1_{V_{\mathrm{base}}})(u) = 1 + p_1(u)$. Subtracting yields
+\[
+\bigl(U_{\mathrm{new}}(z) - U_{\mathrm{base}}(z)\bigr) V_{\mathrm{base}}(z) \equiv \Delta_t(z) := -P_1(z) - S_t(z) \pmod{z^{w_{\max} + 1}}.
+\]
+Multiplying by $(1 - z) U_{\mathrm{base}}(z)$, noting $(1 - z) U_{\mathrm{base}}(z) V_{\mathrm{base}}(z) \equiv Q_0(z) \pmod{z^{w_{\max} + 1}}$ (as $M_{\mathrm{base}} \ge w_{\max} + 1$) and $(1 - z) \Delta_t(z) = R_t(z) - Q_0(z)$, and canceling $-Q_0(z) U_{\mathrm{base}}(z)$ gives
+\begin{equation}\label{eq:cong}
+Q_0(z) U_{\mathrm{new}}(z) \equiv U_{\mathrm{base}}(z) R_t(z) \pmod{z^{w_{\max} + 1}}.
+\end{equation}
+
+\emph{Localization.} Multiplying \eqref{eq:cong} by $\frac{1}{1 - z}$ in $\Z[[z]]$ and taking the $z^w$-coefficient for $w \in (w_1, w_{\max}]$, where $w_1 := \max U_{\mathrm{base}} + D_{k_0} > N_1$, yields
+\begin{equation}\label{eq:rec}
+U_{\mathrm{new}}(w) + \sum_{j=1}^{N_1 - 1} p_1(j) 1_{U_{\mathrm{new}}}(w - j) = |U_{\mathrm{base}}| \qquad (w_1 < w \le w_{\max}).
+\end{equation}
+Hence $|U_{\mathrm{new}}(w) - |U_{\mathrm{base}}|| \le P_{\max}$ on $(w_1, w_{\max}]$. Since $w_{\max} - w_1 \ge \Gamma_{k_0} - D_{k_0} = 1 + (2 P_{\max} + 1) N_1$, we have $|U_{\mathrm{new}} \cap (w_1 + 1, w_{\max}]| = U_{\mathrm{new}}(w_{\max}) - U_{\mathrm{new}}(w_1 + 1) \le 2 P_{\max}$. Partitioning $(w_1 + 1, w_1 + 1 + (2 P_{\max} + 1) N_1]$ into $2 P_{\max} + 1$ disjoint blocks of length $N_1$, by pigeonhole some block $[c, c + N_1 - 1]$ is disjoint from $U_{\mathrm{new}}$. At $w_0 := c + N_1 - 1$, \eqref{eq:rec} gives $U_{\mathrm{new}}(w_0) = |U_{\mathrm{base}}|$. If $U_{\mathrm{new}} \cap (w_0, w_{\max}]$ were nonempty with minimum $u^*$, then $1_{U_{\mathrm{new}}}(u^* - j) = 0$ for all $1 \le j \le N_1 - 1$ (since $u^* - j \in [c + 1, u^* - 1]$), so \eqref{eq:rec} at $u^*$ would yield $|U_{\mathrm{base}}| + 1 = |U_{\mathrm{base}}|$, impossible. Thus $\deg U_{\mathrm{new}} \le c - 1 = w_0 - N_1$, whence $\deg(Q_0 U_{\mathrm{new}}) \le w_0 \le w_{\max}$ and $\deg(U_{\mathrm{base}} R_t) \le w_1 < w_{\max}$. Therefore \eqref{eq:cong} is an exact polynomial identity:
+\begin{equation}\label{eq:exact}
+Q_0(z) U_{\mathrm{new}}(z) = U_{\mathrm{base}}(z) R_t(z).
+\end{equation}
+
+\emph{Step advance.} Multiplying \eqref{eq:exact} by $(1 - z) V_{\mathrm{base}}(z)$ gives $Q_0(z) W(z) = z^{M_{\mathrm{base}}} R_{\mathrm{base}}(z) R_t(z)$, where $W(z) := R_t(z) - (1 - z) U_{\mathrm{new}}(z) V_{\mathrm{base}}(z) \in \Z[z]$. Since $Q_0(0) = 1$, induction on coefficients yields $W(z) = z^{M_{\mathrm{base}}} R_{t+1}(z)$ for a unique $R_{t+1} \in \Z[z]$ satisfying
+\[
+Q_0(z) R_{t+1}(z) = R_{\mathrm{base}}(z) R_t(z), \qquad (1 - z) U_{\mathrm{new}}(z) V_{\mathrm{base}}(z) = R_t(z) - z^{M_{\mathrm{base}}} R_{t+1}(z).
+\]
+Setting $n_{t+1} := n_t + n_{\mathrm{base}} \in [t + 2, 2^{t+1}]$ gives $R_{t+1} = R_0^{n_{t+1}} / Q_0^{n_{t+1} - 1} \in \Z[z]$ with $R_{t+1}(0) = R_{t+1}(1) = 1$ and $\deg R_{t+1} \le n_{t+1} \deg R_0 \le D_{t+1}$. With $M_{t+1} := M_t + M_{\mathrm{base}}$ and $\widehat{U}_{t+1} := U_t \cup (M_t + U_{\mathrm{new}}) \subseteq U \cap [0, M_{t+1} - 1]$,
+\[
+\widehat{U}_{t+1}(z) V_{\mathrm{base}}(z) = \frac{Q_0(z) - z^{M_{t+1}} R_{t+1}(z)}{1 - z} = \sum_{n=0}^{M_{t+1} - 1} r(n) z^n + z^{M_{t+1}} S_{t+1}(z),
+\]
+where $S_{t+1}(z) := (1 - R_{t+1}(z))/(1 - z) \in \Z[z]$. Since $0 \in \widehat{U}_{t+1} \cap V_{\mathrm{base}}$ and every representation of $n < M_{t+1}$ already occurs in $\widehat{U}_{t+1} \times V_{\mathrm{base}}$, we get $U_{t+1} = \widehat{U}_{t+1}$ and $V_{t+1} = V_{\mathrm{base}}$. By \eqref{eq:unique}, $S_{t+1} \in \{0, 1\}[z]$; $S_{t+1}(0) = 1 - R_{t+1}(0) = 0$; $\deg S_{t+1} < D_{t+1}$; and $r_{t+1} = r_t + 1 \ge 2$. Condition (5) persists because $U_{t+1} \supseteq U_t$ and $V_{t+1} = V_t$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main} and Corollaries~\ref{cor:unique}--\ref{cor:spectrum}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{Sufficiency ($\Leftarrow$).} Let $A = a_0 + \widetilde{A}$, $B = b_0 + \widetilde{B}$, $\widetilde{A} = A_0 + M A'$, $\widetilde{B} = B_0 + M B'$. Since $A_0, B_0 \subseteq \{0, 1, \dots, M - 1\}$ and $A_0 \oplus B_0 \equiv \Z/M\Z \pmod M$, the sums $A_0 + M A'$ and $B_0 + M B'$ are direct (so $\widetilde{A}(z) = A_0(z)A'(z^M)$ and $\widetilde{B}(z) = B_0(z)B'(z^M)$), and each residue $r \in \{0, \dots, M - 1\}$ is represented in $A_0 + B_0$ as either $r$ or $r + M$. Letting $S_0 \subseteq \{1, \dots, M - 1\}$ be those $r$ represented as $r + M$ (note $0 \notin S_0$), we have $A_0(z) B_0(z) = (1 - z^M)(\frac{1}{1 - z} - S_0(z))$. Multiplying by $A'(z^M) B'(z^M) = \frac{1}{1 - z^M}$ gives
+\begin{equation}\label{eq:conv_gen}
+\widetilde{A}(z) \widetilde{B}(z) = \frac{1}{1 - z} - S_0(z),
+\end{equation}
+so $A + B$ contains all integers $n \ge a_0 + b_0 + M$. By Proposition~\ref{prop:debruijn} (below), there exist $M_k \to \infty$ with $A'(M_k - 1) B'(M_k - 1) = M_k$. Setting $x_k := M M_k - 1 + \min(a_0, b_0)$ gives
+\[
+A(x_k)B(x_k) = \widetilde{A}(x_k - a_0)\widetilde{B}(x_k - b_0) \le |A_0||B_0| A'(M_k - 1) B'(M_k - 1) = M M_k \le x_k + 1.
+\]
+
+\emph{Necessity ($\Rightarrow$).} Shift $A, B$ to $0 \in A \cap B$ and apply Lemma~\ref{lem:prop}. At $t = k_0$, $R_{k_0} = R_0^n / Q_0^{n - 1} \in \Z[z]$ with $n := n_{k_0} \ge k_0 + 1 > N_1 \ge \deg Q_0$. For any root $\alpha \in \C$ of $Q_0$ of multiplicity $e \ge 1$, let $f \ge 0$ be its multiplicity as a root of $R_0$; comparing multiplicities in $Q_0^{n - 1} R_{k_0} = R_0^n$ gives $(n - 1) e \le n f$, so if $f < e$ then $n \le e \le \deg Q_0$, impossible. Thus $Q_0 \mid R_0$ in $\mathbb{Q}[z]$, and since $Q_0(0) = 1$, $V := R_0 / Q_0 \in \Z[z]$.
+
+If $V \neq 1$, then $R_0 \in \mathcal{R}$ and $n > k_0 \ge N_V$, so \eqref{eq:parseval} yields $|R_{k_0}(z_V)| = |Q_0(z_V)| |V(z_V)|^n > \deg Q_0 + n \deg V + 1 = \deg R_{k_0} + 1$. However, since $\deg R_{k_0} = \deg Q_0 + n \deg V \ge 1$, $R_{k_0}(z) = 1 - (1 - z) S_{k_0}(z)$ with $S_{k_0}(z) = \sum_{j=1}^d s_j z^j \in \{0, 1\}[z]$ ($d \ge 1$; setting $s_0 := s_{d+1} := 0$) has all coefficients $c_0 = 1$, $c_j = s_{j-1} - s_j \in \{-1, 0, 1\}$, so $|R_{k_0}(z_V)| \le \deg R_{k_0} + 1$, a contradiction. Therefore $R_0 = Q_0$.
+
+Immediately, $P_1(z) = -S_0(z)$ (hence $r(n) \in \{0, 1\}$ for all $n \ge 0$), and $A_0(z) B_0(z) = Q_0(z) \frac{1 - z^{M_0}}{1 - z} \equiv \frac{1 - z^{M_0}}{1 - z} \pmod{z^{M_0} - 1}$, so $A_0 \oplus B_0 \equiv \Z/M_0\Z \pmod{M_0}$.
+
+We now induct over \emph{all} integers $t \ge 0$ to construct $(U, V) \in \{(A, B), (B, A)\}$, positive integer multiples $M_{\mathrm{base}} = q_{\mathrm{base}} M_0$ and $M_t = r_t M_{\mathrm{base}} = q_t M_0$ ($r_t \ge 1$, $r_t \ge 2$ for $t \ge 1$), and finite sets $U_{\mathrm{base}}', V_{\mathrm{base}}', U_t', V_t' \subseteq \Z_{\ge 0}$ such that, writing $U_0 := A_0, V_0 := B_0$ if $(U, V) = (A, B)$ and $U_0 := B_0, V_0 := A_0$ if $(U, V) = (B, A)$: (i) $U_{\mathrm{base}} := U \cap [0, M_{\mathrm{base}} - 1]$, $V_t := V \cap [0, M_t - 1] = V_{\mathrm{base}} := V \cap [0, M_{\mathrm{base}} - 1]$, and $U_t := U \cap [0, M_t - 1]$; (ii) $U_{\mathrm{base}} = U_0 + M_0 U_{\mathrm{base}}'$, $V_{\mathrm{base}} = V_0 + M_0 V_{\mathrm{base}}'$, $U_t = U_0 + M_0 U_t'$, $V_t = V_0 + M_0 V_t'$ with $U_{\mathrm{base}}' \oplus V_{\mathrm{base}}' = \{0, 1, \dots, q_{\mathrm{base}} - 1\}$ and $U_t' \oplus V_t' = \{0, 1, \dots, q_t - 1\}$; (iii) $\min(\max U_t, \max V_t) \ge \max A_0$, $\max U_{\mathrm{base}} \ge \max A_0$, and $\max V_{\mathrm{base}} \ge \max U_{\mathrm{base}}$; and (iv) the underlying subsets $A_t', B_t'$ increase with $t$.
+
+At $t = 0$, take $(U, V) = (A, B)$, $q_{\mathrm{base}} = q_0 = 1$, $U_0' = V_0' = \{0\}$. Given step $t$, since $U_0, V_0 \subseteq \{0, \dots, M_0 - 1\}$, all four sums in (ii) are direct, so (ii) implies $U_t(z)V_t(z) = Q_0(z)\frac{1 - z^{M_t}}{1 - z}$ (and similarly for $U_{\mathrm{base}}, V_{\mathrm{base}}$), and the crossing polynomial is always $S_0(z)$. Note $N_1 < 2^{N_1} \le D_{k_0}$, whence $E(M_t - 1) \le K_3 < D_{k_0}$, $\max U_t + \max V_t \le (M_t - 1) + N_1 < (M_t - 1) + D_{k_0}$, and $|H(M_t - 1)| \le N_1 + N_1^2 - D < H_{k_0}$. If $M_t \in V$ ($t \ge 1, r_t \ge 2$), swapping $U \leftrightarrow V$ and updating base data gives $\max U_t - \max V_t \ge 2 \max U_{\mathrm{base}} - 2 N_1 + 1 > 0$ by \eqref{eq:deg} (with $\deg R_{\mathrm{base}} = \deg Q_0 \le N_1$) and \eqref{eq:Xlarge}. Now $M_t \in U \setminus V$, so Lemma~\ref{lem:window} with the constant parameters $(D_{k_0}, D_{k_0}, H_{k_0})$ gives $V \cap [M_t, M_t + \max V_{\mathrm{base}}] = \emptyset$.
+
+Set $w_{\max} := \max V_{\mathrm{base}}$ and $U_{\mathrm{new}} := (U - M_t) \cap [0, w_{\max}]$. Since $P_1 = -S_0$, the convolution identity on $[0, w_{\max}]$ reads $((1_{U_{\mathrm{new}}} - 1_{U_{\mathrm{base}}}) * 1_{V_{\mathrm{base}}})(u) = -p_1(u) - s_0(u) = 0$ identically! Because $0 \in V_{\mathrm{base}}$, strong induction on $u = 0, 1, \dots, w_{\max}$ gives $1_{U_{\mathrm{new}}}(u) = 1_{U_{\mathrm{base}}}(u)$ for all $u \in [0, w_{\max}]$, and since $\max U_{\mathrm{base}} \le w_{\max}$, $U_{\mathrm{new}} = U_{\mathrm{base}}$. From $V_0 + M_0 V_t' = V_t = V_{\mathrm{base}} = V_0 + M_0 V_{\mathrm{base}}'$ with $V_0 \subseteq [0, M_0 - 1]$ and $0 \in V_0$, we have $V_t' = V_{\mathrm{base}}'$ and $0 \in V_t'$, so $U_t' \subseteq [0, q_t - 1]$ is disjoint from $q_t + U_{\mathrm{base}}'$. Advancing $M_{t+1} := M_t + M_{\mathrm{base}}$, $U_{t+1} = U_t \cup (M_t + U_{\mathrm{base}})$, $V_{t+1} = V_{\mathrm{base}}$, $U_{t+1}' := U_t' \cup (q_t + U_{\mathrm{base}}')$, $V_{t+1}' := V_t'$ preserves (i)--(iv).
+
+Since $M_t \ge (t + 1) M_0 \to \infty$, setting $A' := \bigcup_{t \ge 0} A_t'$ and $B' := \bigcup_{t \ge 0} B_t'$ gives $A = A_0 + M_0 A'$, $B = B_0 + M_0 B'$ with $A', B'$ infinite and $A' \oplus B' = \Z_{\ge 0}$. Restoring shifts $a_0, b_0$ (and swapping back the names of $A, B$ if they were swapped in Lemma~\ref{lem:prop}) yields Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{proof}[Proof of Corollaries~\ref{cor:unique} and \ref{cor:spectrum}]
+Corollary~\ref{cor:unique} follows immediately from \eqref{eq:conv_gen} after shifting by $a_0 + b_0$. For Corollary~\ref{cor:spectrum}, Lemma~\ref{lem:density} (using $\widetilde{A}(y)/y \le \widetilde{A}(\lfloor y \rfloor)/\lfloor y \rfloor \to 0$ for real $y \to \infty$) gives $|A(x)B(x) - \widetilde{A}(x)\widetilde{B}(x)|/x \to 0$. For $x \ge M$ and $q := \lfloor x/M \rfloor$, $A_0 \subseteq [0, M - 1]$ yields $0 \le |A_0| A'(x/M) - |A_0| \le \widetilde{A}(x) \le |A_0| A'(x/M)$ and similarly for $\widetilde{B}(x)$. Multiplying with $|A_0||B_0| = M$ and applying Lemma~\ref{lem:density} to $(A', B')$ gives $\widetilde{A}(x)\widetilde{B}(x)/x = A'(x/M)B'(x/M)/(x/M) + o(1)$.
+\end{proof}
+
+\section{Self-Contained Proof of Corollary~\ref{cor:gap}}
+
+\begin{proposition}[De Bruijn \cite{deBruijn1956}]\label{prop:debruijn}
+If $A', B' \subseteq \Z_{\ge 0}$ are infinite with $A' \oplus B' = \Z_{\ge 0}$, then after possibly swapping $A'$ and $B'$, there exist integers $m_1, m_2, \dots \ge 2$ such that, with $M_0 := 1$ and $M_k := m_1 \cdots m_k$,
+\[
+A' = \left\{\sum_{i \ge 0} d_{2i+1} M_{2i} : 0 \le d_{2i+1} < m_{2i+1}\right\}, \qquad
+B' = \left\{\sum_{i \ge 1} d_{2i} M_{2i-1} : 0 \le d_{2i} < m_{2i}\right\}
+\]
+(finitely many digits nonzero).
+\end{proposition}
+
+\begin{proof}
+It suffices to prove the one-step reduction: if $U, V \subseteq \Z_{\ge 0}$ are infinite with $U \oplus V = \Z_{\ge 0}$ and $1 \in U \setminus V$, and $m := \min(V \setminus \{0\}) \ge 2$, then $U = \{0, \dots, m - 1\} + m U_1$ and $V = m V_1$ for infinite sets $U_1 \oplus V_1 = \Z_{\ge 0}$ with $1 \in V_1 \setminus U_1$. Clearly $\{0, \dots, m - 1\} \subseteq U$. Induct on $q \ge 0$ to show $V \cap I_q \subseteq \{qm\}$ and $U \cap I_q \in \{\emptyset, I_q\}$ where $I_q := [qm, (q+1)m - 1]$. For $q \ge 1$, every $n \in I_q$ already has the same number $c_q \in \{0, 1\}$ of representations from $(U \cap [0, qm-1]) + (V \cap [0, qm-1])$. If $c_q = 1$, $U \cap I_q = V \cap I_q = \emptyset$. If $c_q = 0$, $qm \in U \cup V$ disjointly: if $qm \in V$, $\{0, \dots, m-1\} + qm = I_q$ forces $V \cap I_q = \{qm\}, U \cap I_q = \emptyset$; if $qm \in U$, then no $qm + r$ ($1 \le r \le m - 1$) can lie in $V$ since $(qm) + m = (m - r) + (qm + r)$ would give two distinct representations of $(q+1)m$. Hence $V \cap I_q = \emptyset$, forcing $U \cap I_q = I_q$. Defining $U_1, V_1$ by $U = \{0, \dots, m-1\} + m U_1$, $V = m V_1$ gives $U_1(z^m)V_1(z^m) = (1 - z^m)^{-1}$ and $1 \in V_1 \setminus U_1$. Iterating proves the proposition.
+\end{proof}
+
+\begin{proposition}[Spectral Gap]\label{prop:gap}
+For any infinite perfect additive complements $A' \oplus B' = \Z_{\ge 0}$, $\Lambda := \limsup_{x \to \infty} \frac{A'(x) B'(x)}{x} \in \{\frac{3}{2}\} \cup [\frac{8}{5}, 2]$.
+\end{proposition}
+
+\begin{proof}
+Parameterize $(A', B')$ by $m_1, m_2, \dots \ge 2$ and $M_k = m_1 \cdots m_k$ via Proposition~\ref{prop:debruijn}. Set $A_k := A'(M_k - 1)$, $B_k := B'(M_k - 1)$ ($A_k B_k = M_k$), $a_k := \max(A' \cap [0, M_k - 1])$, $b_k := \max(B' \cap [0, M_k - 1])$ ($a_k + b_k = M_k - 1$). Define $F_k(t) := A'(t M_k)/A_k$ and $c_k := a_k/M_k$ for even $k$, and $F_k(t) := B'(t M_k)/B_k$ and $c_k := b_k/M_k$ for odd $k$ ($t \in [0, 1)$). For $x = (q + t) M_k \in [M_k, M_{k+1})$ ($1 \le q < m_{k+1}$, $0 \le t < 1$),
+\begin{equation}\label{eq:ratio}
+\frac{A'(x) B'(x)}{x} = \frac{q + F_k(t)}{q + t} \le \frac{q + 1}{q} \le 2,
+\end{equation}
+giving $\Lambda \le 2$. Moreover, $c_{k+1} = (1 - c_k - 1/M_k)/m_{k+1}$ for all $k \ge 0$, and at $x_k := (1 + c_k) M_k$, \eqref{eq:ratio} gives $\frac{A'(x_k)B'(x_k)}{x_k} = \frac{2}{1 + c_k}$, so $\Lambda \ge \frac{2}{1 + \underline{c}}$ where $\underline{c} := \liminf_{k\to\infty} c_k$. Since $2 c_{k+1} + c_k < 1$ for all $k$, we get $3 \underline{c} \le 1$, hence $\Lambda \ge \frac{3}{2}$.
+
+Suppose $\Lambda < \frac{8}{5}$. Then $\underline{c} > \frac{1}{4}$, so $c_k > \frac{1}{4}$ for all $k \ge k_1$. For $k \ge k_1$, $\frac{1}{4} < c_{k+1} < \frac{3}{4 m_{k+1}}$ forces $m_{k+1} = 2$. Hence for all $k \ge k_1$,
+\[
+F_{k+2}(t) = \begin{cases}
+\frac{1}{2} F_k(4t) & \text{if } 0 \le t < \frac{1}{4}, \\
+\frac{1}{2} + \frac{1}{2} F_k(4t - 1) & \text{if } \frac{1}{4} \le t < \frac{1}{2}, \\
+1 & \text{if } \frac{1}{2} \le t < 1.
+\end{cases}
+\]
+We claim $F_k(t) \le \frac{1}{2} + \frac{3}{2} t + \varepsilon_k$ for all $k \ge k_1$ and $t \in [0, 1)$, where $\varepsilon_k := 2^{-\lfloor (k - k_1)/2 \rfloor - 1}$. This holds for $k \in \{k_1, k_1 + 1\}$ since $F_k \le 1$ and $\varepsilon_k = \frac{1}{2}$. Assuming it holds at $k \ge k_1$: on $[0, \frac{1}{4})$, $F_{k+2}(t) \le \frac{1}{2} \le \frac{1}{2} + \frac{3}{2}t + \varepsilon_{k+2}$; on $[\frac{1}{4}, \frac{1}{3}]$, $F_{k+2}(t) \le \frac{1}{2} + \frac{1}{2}(\frac{1}{2} + \frac{3}{2}(4t - 1) + \varepsilon_k) = 3t + \varepsilon_{k+2} \le \frac{1}{2} + \frac{3}{2}t + \varepsilon_{k+2}$; on $(\frac{1}{3}, 1)$, $F_{k+2}(t) \le 1 < \frac{1}{2} + \frac{3}{2}t + \varepsilon_{k+2}$. Since $q = 1$ for $k \ge k_1$, \eqref{eq:ratio} yields $\frac{A'(x)B'(x)}{x} = \frac{1 + F_k(t)}{1 + t} \le \frac{3}{2} + \varepsilon_k$, whence $\Lambda = \frac{3}{2}$.
+\end{proof}
+
+Corollary~\ref{cor:gap} now follows directly from Corollary~\ref{cor:spectrum} and Proposition~\ref{prop:gap}.
+
+\begin{thebibliography}{9}
+\bibitem{BFS2024} B. B\'ar\'any, J.-H. Fang, and C. S\'andor, \emph{Lagrange-like spectrum of perfect additive complements}, Acta Arith. \textbf{212} (2024), 193--220.
+\bibitem{deBruijn1956} N. G. de Bruijn, \emph{On number systems}, Nieuw Arch. Wiskd. (3) \textbf{4} (1956), 15--17.
+\bibitem{CF2011} Y.-G. Chen and J.-H. Fang, \emph{On additive complements. II}, Proc. Amer. Math. Soc. \textbf{139} (2011), 881--883.
+\bibitem{FC2014} J.-H. Fang and Y.-G. Chen, \emph{On additive complements. III}, J. Number Theory \textbf{141} (2014), 83--91.
+\bibitem{vDLT2026} W. van Doorn, B. Liu, and Q. Tang, \emph{On almost perfect additive complements}, arXiv:2610.35027, October 2026.
+\bibitem{Zhang2026} Z. Zhang, \emph{A sharp bound for additive complements}, arXiv:2610.29963, October 2026.
+\end{thebibliography}
+
+\end{document}
