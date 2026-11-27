@@ -10,12 +10,20 @@ This repository places into the public domain (**CC0 1.0 Universal**) a complete
 
 Let $A, B \subseteq \mathbb{Z}_{\ge 0}$ be infinite sets with counting functions $A(x) := |A \cap [0, x]|$, $B(x) := |B \cap [0, x]|$. Recall that $A, B$ are **almost perfect additive complements** if $A + B$ contains all sufficiently large integers and $A(x)B(x) - x \not\to \infty$ as $x \to \infty$.
 
-- **Theorem 1 (Complete Structure Theorem):** Infinite sets $A, B \subseteq \mathbb{Z}_{\ge 0}$ are almost perfect additive complements **if and only if** there exist shifts $a_0, b_0 \in \mathbb{Z}_{\ge 0}$, a positive integer $M \ge 1$, finite sets $A_0, B_0 \subseteq \{0, 1, \dots, M - 1\}$ with $0 \in A_0 \cap B_0$ and $A_0 \oplus B_0 \equiv \mathbb{Z}/M\mathbb{Z} \pmod M$, and infinite *perfect* additive complements $A', B' \subseteq \mathbb{Z}_{\ge 0}$ ($A' \oplus B' = \mathbb{Z}_{\ge 0}$) such that
-  $$A = a_0 + A_0 + M A', \qquad B = b_0 + B_0 + M B'.$$
-- **Corollary 1 (Global Uniqueness):** $r_{A, B}(n) \in \{0, 1\}$ for **all** $n \in \mathbb{Z}_{\ge 0}$, and $r_{A, B}(n) = 1$ for all $n \ge a_0 + b_0 + M$.
+- **Theorem 1 (Complete Structure Theorem):** Infinite sets $A, B \subseteq \mathbb{Z}_{\ge 0}$ are almost perfect additive complements **if and only if** there exist shifts $a_0, b_0 \in \mathbb{Z}_{\ge 0}$, a positive integer $M \ge 1$, finite sets $A_0, B_0 \subseteq \lbrace 0, 1, \dots, M - 1 \rbrace$ with $0 \in A_0 \cap B_0$ and $A_0 \oplus B_0 \equiv \mathbb{Z}/M\mathbb{Z} \pmod M$, and infinite *perfect* additive complements $A', B' \subseteq \mathbb{Z}_{\ge 0}$ ($A' \oplus B' = \mathbb{Z}_{\ge 0}$) such that
+
+  ```math
+  A = a_0 + A_0 + M A', \qquad B = b_0 + B_0 + M B'.
+  ```
+
+- **Corollary 1 (Global Uniqueness):** $r_{A, B}(n) \in \lbrace 0, 1 \rbrace$ for **all** $n \in \mathbb{Z}_{\ge 0}$, and $r_{A, B}(n) = 1$ for all $n \ge a_0 + b_0 + M$.
 - **Corollary 2 (Exact Identity of Spectra):** $\frac{A(x)B(x)}{x} = \frac{A'(x/M)B'(x/M)}{x/M} + o(1)$, so the Lagrange-like spectrum of infinite almost perfect additive complements coincides identically with the Bárány–Fang–Sándor spectrum $\mathcal{L}$ of infinite perfect additive complements.
 - **Corollary 3 (Resolution of the van Doorn–Liu–Tang Conjecture & Elementary Proof of Chen's Conjecture):**
-  $$\limsup_{x \to \infty} \frac{A(x)B(x)}{x} \in \left\{\frac{3}{2}\right\} \cup \left[\frac{8}{5}, 2\right],$$
+
+  ```math
+  \limsup_{x \to \infty} \frac{A(x)B(x)}{x} \in \left\lbrace \frac{3}{2} \right\rbrace \cup \left[\frac{8}{5}, 2\right],
+  ```
+
   excluding the open interval $\left(\frac{3}{2}, \frac{8}{5}\right)$ without weak limits, measure theory, or the Gabardo–Lai convolution factorization theorem.
 
 ---
